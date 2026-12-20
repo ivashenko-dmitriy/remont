@@ -103,32 +103,21 @@ const priceGroups = [
   ] },
 ];
 
-// Вторая и третья вкладки содержат также название значка.
-const services = [
-  priceGroups.flatMap(section => section.items),
-  [
-    ["Ванная под ключ", "По запросу", "water"],
-    ["Ремонт квартиры", "По запросу", "house"],
-    ["Укладка плитки", "По запросу", "ruler"],
-  ],
-  [
-    [
-      "Проверка качества",
-      "Сверю работу бригады с проектом. Проверю уровни стен, уклоны, стыки плитки и монтаж сантехники.",
-      "list",
-    ],
-    [
-      "Поиск скрытых дефектов",
-      "До закрытия стен и пола проверю гидроизоляцию, разводку труб и кабелей. Отмечу риски и объясню, как их устранить.",
-      "shield",
-    ],
-    [
-      "Аудит сметы",
-      "Сопоставлю объёмы с замерами, найду повторяющиеся позиции и завышенные расценки. Подготовлю вопросы для бригады.",
-      "ruler",
-    ],
-  ],
-];
+// Для отзывов укажите прямые ссылки на свои профили.
+const reviews = {"Профи.ру": "https://profi.ru/profile/IvaschenkoDN2/", "Авито": "https://www.avito.ru/ivanovo/predlozheniya_uslug/master_na_chas_2225038174"};
+for (const [site,url] of Object.entries(reviews)) {
+  if (!url.startsWith("https://")) continue;
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "btn ghost";
+  link.textContent = site === "Авито" ? "Объявление на Авито ↗" : "Профиль на Профи.ру ↗";
+  $("#reviews .actions").append(link);
+  $("#reviews").hidden = false;
+}
+
+const smallJobs = priceGroups.flatMap(section => section.items);
 function switcher(selector, render) {
   const buttons = all(selector);
   buttons.forEach(
@@ -143,8 +132,17 @@ function switcher(selector, render) {
   buttons[0].click();
 }
 switcher(".tabs button", (group) => {
-  $("#measure").hidden = group !== 1;
+  all(".feature").forEach((panel,i) => {
+    panel.hidden = group !== i+1;
+    panel.querySelector("a").onclick = () => {
+      const job = all("[name=job]")[i+1];
+      job.checked = true;
+      selectService(job.value);
+      showStep(1);
+    };
+  });
   const cards = $("#cards");
+  cards.hidden = group !== 0;
   cards.classList.toggle("price-list", group === 0);
   if (group === 0) {
     cards.innerHTML = priceGroups.map(({title, key, items}, i) => {
@@ -155,18 +153,13 @@ switcher(".tabs button", (group) => {
         <summary><i>${icon(key)}</i>${title}</summary>${rows}
       </details>`;
     }).join("");
-  } else cards.innerHTML = services[group]
-    .map(
-      ([title, price, key]) =>
-        `<a href="#quiz" class="card"><i>${icon(key)}</i>${title}<span>${price}</span></a>`,
-    )
-    .join("");
+  } else return;
   all("#cards a").forEach(
     (card, index) =>
       (card.onclick = () => {
         all("[name=job]")[group].checked = true;
-        const [title, price] = services[group][index];
-        selectService(group === 0 ? title + " · " + price : title);
+        const [title, price] = smallJobs[index];
+        selectService(title + " · " + price);
         showStep(1);
       }),
   );
@@ -191,27 +184,25 @@ if (matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
   ).observe($(".repair"));
 }
 
-// Для каждой карточки укажите фильтры (1 ванная, 2 коммуникации, 3 квартира),
-// подпись и номера снимков images/work-N.jpg. Первый снимок — обложка.
-// Ноль — портрет Дмитрия. Он появляется только в общей подборке.
+// Фильтры по помещениям: 1 санузлы, 2 кухни, 3 комнаты и мансарды.
+// Числа в последнем списке задают номера снимков images/work-N.jpg.
 const works = [
-  [[], "Дмитрий · Частный мастер в Иваново", [0]],
-  [[1, 2], "Душевая со стеклянным ограждением и верхним душем", [1, 6]],
-  [[3], "Поклейка обоев под мрамор и укладка напольного покрытия", [2]],
-  [[1, 2], "Подсветка по периметру потолка в душевой", [9]],
-  [[3, 2], "Обои с растительным рисунком и подвесной светильник в обеденной зоне", [10]],
-  [[1, 2], "Раковина над стиральной машиной и полотенцесушитель", [11]],
-  [[3], "Отделка мансарды деревом и монтаж решётчатого потолка", [8]],
-  [[1, 2], "Точечное освещение в ванной с мозаичной плиткой", [7]],
-  [[1, 2], "Установка унитаза и шкафа с жалюзийными дверцами", [3]],
-  [[1], "Облицовка душевого поддона мозаикой и монтаж линейного трапа", [4, 16]],
-  [[3], "Поклейка обоев с геометрическим рисунком на кухне", [5]],
-  [[2], "Розетка и терморегулятор в ванной", [12]],
-  [[3], "Обновление стен и пола на кухне в процессе ремонта", [14, 13]],
-  [[1, 2], "Двухстворчатый сантехнический шкаф над унитазом", [15]],
+  [[1], "Душевая со стеклянным ограждением и верхним душем", [1, 6]],
+  [[2], "Обеденная зона с акцентной стеной и подвесным светильником", [10]],
+  [[3], "Мансарда с деревянной отделкой и решётчатым потолком", [8]],
+  [[1], "Душевая с подсветкой по периметру потолка", [9]],
+  [[3], "Жилая комната на этапе отделки стен и пола", [2]],
+  [[1], "Ванная с раковиной над стиральной машиной", [11]],
+  [[1], "Освещение в ванной с мозаичной плиткой", [7]],
+  [[2], "Кухня с геометрическим рисунком на стенах", [5]],
+  [[1], "Санузел с облицовкой под терраццо", [3]],
+  [[1], "Душевая на этапе облицовки поддона и разводки труб", [4, 16]],
+  [[1], "Ванная на этапе монтажа электрики", [12]],
+  [[2], "Ремонт кухни до установки мебели и потолка", [14, 13]],
+  [[1], "Санузел со встроенным шкафом для доступа к коммуникациям", [15]],
 ];
 const modal = $("dialog");
-const photoURL = number => number ? `images/work-${number}.jpg` : "images/master-photo.jpg";
+const photoURL = number => `images/work-${number}.jpg`;
 let slides = [];
 let current = 0;
 
@@ -280,12 +271,12 @@ function choices(index, name, options) {
 }
 choices(0, "job", [
   "Мелкий бытовой ремонт",
-  "Ремонт ванной или квартиры",
+  "Ремонт квартир и домов под ключ",
   "Технадзор",
   "Другое",
 ]);
 steps[0].onchange = () => selectService("");
-choices(1, "place", ["Иваново", "Кохма", "Ново-Талицы", "Афанасово", "Другое"]);
+choices(1, "place", ["Иваново", "До 10 км от границы города"]);
 function showStep(n) {
   step = n;
   steps.forEach((field, i) => (field.hidden = field.disabled = i !== step));
