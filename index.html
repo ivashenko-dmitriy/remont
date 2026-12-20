@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Дмитрий — мастер на час и ремонт квартир в Иваново</title>
+    <meta
+      name="description"
+      content="Мелкий ремонт, отделка квартир и ванных комнат, технадзор в Иваново и пригороде. Бесплатный замер, закупка материалов и гарантия."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- Телефон замените во всех ссылках tel: и в видимом тексте. Ссылки Telegram задаются в script.js. -->
+    <header id="top">
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><i data-icon="logo"></i
+          ><span>Дмитрий<small>Иваново и пригород</small></span></a
+        >
+        <nav id="menu">
+          <a href="#services">Услуги и цены</a><a href="#about">Обо мне</a
+          ><a href="#works">Работы</a><a href="#faq">Вопросы</a>
+        </nav>
+        <a class="phone" href="tel:+79997303068"
+          ><i data-icon="phone"></i>8 (999) 730-30-68</a
+        >
+        <a class="btn outline tg">Написать в Telegram</a>
+        <button
+          id="burger"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Меню"
+        >
+          <i data-icon="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <!-- Главное фото и портрет ниже используют один файл images/master-photo.jpg. -->
+      <section class="hero">
+        <div class="wrap">
+          <div class="label">Частный мастер</div>
+          <h1>
+            Мастер на час и<br />комплексный ремонт<br />квартир в Иваново.<br /><em
+              >Опыт 15+ лет</em
+            >
+          </h1>
+          <p>
+            Бесплатный замер, помощь с выбором и закупкой материалов. Даю
+            гарантию на все работы.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#quiz"
+              >Рассчитать стоимость <i data-icon="arrow"></i></a
+            ><a class="btn ghost tg">Связаться в Telegram</a>
+          </div>
+          <div class="badge">
+            <i data-icon="shield"></i>
+            <div>Дмитрий<small>Ваш мастер в Иваново</small></div>
+          </div>
+        </div>
+      </section>
+      <section id="services" class="wrap space">
+        <h2>Услуги и цены</h2>
+        <!-- Порядок вкладок соответствует группам услуг в script.js -->
+        <div class="tabs">
+          <button>
+            <i data-icon="tools"></i>Мелкий бытовой ремонт<br />(Мастер на час)
+          </button>
+          <button>
+            <i data-icon="house"></i>Ремонт ванной и квартир под ключ
+          </button>
+          <button><i data-icon="list"></i>Технадзор и проверка бригад</button>
+        </div>
+        <p id="measure" hidden>
+          Бесплатный выезд на замер и составление сметы по Иваново и пригороду
+        </p>
+        <div class="grid" id="cards"></div>
+      </section>
+      <section id="about" class="white">
+        <div class="wrap space split">
+          <figure>
+            <img
+              loading="lazy"
+              src="images/master-photo.jpg"
+              alt="Дмитрий в рабочей форме, портрет по фотографиям"
+            />
+            <figcaption>Опыт более 15 лет</figcaption>
+          </figure>
+          <article class="repair">
+            <div class="label">Обо мне</div>
+            <h2>Я Дмитрий</h2>
+            <p>
+              Больше 15 лет занимаюсь строительством и ремонтом. Могу за час
+              повесить полку или заменить смеситель, а могу взять на себя весь
+              ремонт ванной или квартиры.
+            </p>
+            <p>
+              Люблю, когда хозяева понимают, за что платят. На любом этапе
+              покажу и объясню простыми словами, почему делаю именно так.
+              Например, до укладки плитки покажу, где проходят трубы и как
+              защищаю стены от влаги.
+            </p>
+            <p>
+              Сам подберу, куплю и привезу всё нужное. После работы уберу за
+              собой мусор и дам гарантию.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="dark">
+        <div class="wrap space split">
+          <div>
+            <h2>Закупка материалов без ошибок и переплат</h2>
+            <p>
+              Не придётся разбираться в видах сифонов, сечении кабеля или марках
+              смесей и ездить по магазинам. Согласуем бюджет, а остальное я
+              возьму на себя.
+            </p>
+            <a class="btn" href="#quiz" id="supply"
+              >Доверить закупку и расчёт мастеру</a
+            >
+          </div>
+          <ol>
+            <li>Бесплатно консультирую по задаче</li>
+            <li>Рассчитываю количество материалов по каждой позиции</li>
+            <li>Покупаю проверенные материалы со скидками, передаю все чеки</li>
+            <li>Доставляю всё на объект</li>
+          </ol>
+        </div>
+      </section>
+      <section class="wrap space" id="quiz">
+        <h2>Узнать стоимость работ</h2>
+        <form>
+          <div id="selection" hidden><span></span><button type="button" aria-label="Снять выбор услуги">×</button></div>
+          <output></output><progress max="4" value="1"></progress>
+          <fieldset><legend>Какие работы нужны?</legend></fieldset>
+          <fieldset hidden><legend>Где находится объект?</legend></fieldset>
+          <fieldset hidden>
+            <legend>Расскажите о задаче</legend>
+            <textarea
+              maxlength="1200"
+              aria-label="Комментарий"
+              placeholder="Например, нужно заменить смеситель на кухне"
+            ></textarea>
+            <label
+              ><input id="materials" type="checkbox" />Нужна помощь с покупкой
+              материалов</label
+            >
+          </fieldset>
+          <fieldset hidden>
+            <legend>Куда прислать расчёт?</legend>
+            <label
+              >Имя<input
+                name="client"
+                autocomplete="name"
+                maxlength="70"
+                required
+                pattern=".*\S.*"
+            /></label>
+            <label
+              >Телефон или ник в Telegram<input
+                type="text"
+                name="contact"
+                required
+                maxlength="40"
+                placeholder="+7 (999) 123-45-67 или @username"
+            /></label>
+            <p>
+              При отправке заявки имя, контакт и описание задачи передаются
+              Дмитрию через Telegram для подготовки расчёта.
+            </p>
+          </fieldset>
+          <div class="actions">
+            <button type="button" id="back">Назад</button
+            ><button class="btn" id="next">Далее</button>
+          </div>
+          <p role="status" id="status"></p>
+        </form>
+      </section>
+      <section class="white" id="works">
+        <div class="wrap space">
+          <h2>Мои работы</h2>
+          <p>Портрет создан по моим фотографиям. Снимки объектов обработаны с помощью ИИ.</p>
+          <div class="filters">
+            <button>Все работы</button><button>Ванные комнаты</button
+            ><button>Электрика и сантехника</button
+            ><button>Ремонт квартир</button>
+          </div>
+          <div class="grid" id="photos"></div>
+          <div class="consult">
+            <strong>Планируете похожий ремонт?</strong>
+            <a class="btn" href="#quiz">Обсудить задачу <i data-icon="arrow"></i></a>
+          </div>
+        </div>
+      </section>
+      <dialog aria-label="Фотогалерея">
+        <button class="close" aria-label="Закрыть">×</button>
+        <img alt="" />
+        <p aria-live="polite"></p>
+        <div class="controls">
+          <button aria-label="Предыдущий снимок" class="prev">←</button>
+          <span></span>
+          <button aria-label="Следующий снимок" class="forward">→</button>
+        </div>
+      </dialog>
+      <section class="wrap space">
+        <h2>Почему мне доверяют</h2>
+        <div class="benefits">
+          <b><i data-icon="shield"></i>15+ лет опыта</b
+          ><b><i data-icon="ruler"></i>Бесплатный замер</b
+          ><b><i data-icon="list"></i>Грамотная закупка материалов</b
+          ><b><i data-icon="spark"></i>Уборка за собой</b
+          ><b><i data-icon="chat"></i>Понятные объяснения</b>
+        </div>
+      </section>
+      <section class="white" id="faq">
+        <div class="wrap space">
+          <h2>Частые вопросы</h2>
+          <!-- Для нового вопроса скопируйте целиком блок details. -->
+          <details>
+            <summary>
+              Нужно ли мне самому покупать розетки, трубы или смеси?
+            </summary>
+            Нет. Можем вместе выбрать внешний вид и бюджет, а совместимость,
+            количество и доставку я беру на себя. Все чеки отдам вам.
+          </details>
+          <details>
+            <summary>Сколько стоит выезд в Кохму или Ново-Талицы?</summary>
+            На замер и составление сметы приеду бесплатно. Если нужен мелкий
+            ремонт, заранее обсудим стоимость выезда и работы по телефону.
+          </details>
+          <details>
+            <summary>Как проходит проверка других строителей?</summary>
+            Сначала изучу смету и договорённости с бригадой. На объекте проверю
+            отделку и доступные коммуникации, покажу недочёты и объясню, что
+            попросить исправить до оплаты.
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="dark">
+      <div class="wrap bar">
+        <div>
+          <strong>Дмитрий</strong
+          ><small
+            >Иваново, Кохма, Афанасово, Ново-Талицы<br />и ближайшие населённые
+            пункты</small
+          >
+        </div>
+        <a class="phone" href="tel:+79997303068">8 (999) 730-30-68</a
+        ><a class="btn tg">Написать в Telegram</a>
+      </div>
+    </footer>
+  </body>
+</html>

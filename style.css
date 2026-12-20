@@ -1,0 +1,834 @@
+/* Сначала стили телефона. Цвет кнопок и тёмных блоков меняется здесь. */
+@font-face {
+  font-family: Manrope;
+  src: url(Manrope.ttf);
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --accent: #ffa31a;
+  --navy: #101c2c;
+  --line: #dce1e8;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: var(--navy);
+  background: #f4f6f9;
+  font:
+    500 16px/1.6 Manrope,
+    Arial,
+    sans-serif;
+}
+.wrap {
+  width: min(89%, 1200px);
+  margin: auto;
+}
+.space {
+  padding-block: 52px;
+}
+.white {
+  background: white;
+}
+.dark,
+header,
+.hero {
+  background: var(--navy);
+  color: white;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+i,
+svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+i {
+  color: var(--accent);
+}
+.bar,
+.brand,
+.phone,
+nav,
+.actions,
+.btn,
+.badge,
+.tabs button,
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar {
+  justify-content: space-between;
+  padding-block: 18px;
+}
+header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid #ffffff24;
+}
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+  gap: 7px;
+}
+small {
+  display: block;
+  font-size: 11px;
+  color: #c9d1da;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.brand i,
+.brand svg {
+  width: 37px;
+  height: 37px;
+}
+.phone {
+  font-weight: 800;
+  font-size: clamp(12px, 3.55vw, 18px);
+  gap: 7px;
+}
+.phone i,
+header .tg,
+nav {
+  display: none;
+}
+nav.open {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+}
+nav a:hover,
+.phone:hover {
+  color: var(--accent);
+}
+.btn {
+  justify-content: center;
+  text-align: center;
+  padding: 16px 21px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #101923;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  transition: 0.25s;
+}
+.btn i {
+  color: inherit;
+}
+.tg svg,
+.tg i,
+.phone svg,
+.phone i {
+  width: 20px;
+  height: 20px;
+}
+.outline,
+.ghost {
+  background: #ffffff06;
+  color: white;
+  border-color: #ffffff75;
+}
+.outline {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn:hover {
+  background: #ffb741;
+  transform: translateY(-2px);
+  color: var(--navy);
+  border-color: transparent;
+}
+.actions,
+.filters,
+footer .bar {
+  flex-wrap: wrap;
+}
+.actions a {
+  width: 100%;
+}
+/* Затемнение фотографии сохраняет контраст текста. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #101c2c url(images/master-photo.jpg) center bottom/100% auto
+    no-repeat;
+}
+.hero:before,
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    transparent 0,
+    transparent 59vw,
+    #101c2c 68vw
+  );
+}
+.hero:after {
+  background-image:
+    linear-gradient(#ffffff09 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(black, transparent 75%);
+}
+.hero .wrap {
+  position: relative;
+  padding-block: 38px 68vw;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 800;
+}
+.label:before {
+  content: "";
+  width: 38px;
+  height: 3px;
+  background: currentColor;
+}
+h1,
+h2,
+legend {
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.043em;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(25px, 8.05vw, 52px);
+  margin: 18px 0 22px;
+}
+em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero p,
+.dark p {
+  color: #d7dfe8;
+  margin: 0 0 30px;
+  max-width: 510px;
+}
+.badge {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  background: #101c2cdb;
+  border: 1px solid #ffffff42;
+  backdrop-filter: blur(10px);
+  padding: 10px 15px;
+  border-radius: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.badge i,
+.badge svg,
+.tabs i,
+.tabs svg,
+.card i,
+.card svg,
+.benefits i,
+.benefits svg {
+  width: 34px;
+  height: 34px;
+}
+h2 {
+  font-size: clamp(31px, 3.45vw, 46px);
+  margin-bottom: 30px;
+}
+.grid,
+.tabs,
+.split,
+.benefits {
+  display: grid;
+  gap: 16px;
+}
+.tabs,
+.filters {
+  margin-bottom: 26px;
+}
+.tabs button,
+.filters button,
+.card,
+.benefits b,
+form {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 18px;
+  font-weight: 750;
+}
+.tabs button {
+  text-align: left;
+  gap: 18px;
+  line-height: 1.4;
+  transition: 0.25s;
+}
+.tabs i,
+.benefits i,
+.card i {
+  color: #de7800;
+}
+button[aria-pressed="true"] {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+button[aria-pressed="true"] i {
+  color: var(--accent);
+}
+.card {
+  transition: 0.3s;
+  position: relative;
+  display: grid;
+  gap: 15px;
+}
+.card i {
+  transition: 0.35s;
+}
+.card:hover,
+.filters button:hover,
+.tabs button:hover {
+  border-color: var(--accent);
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #17253912;
+}
+.card:hover i {
+  transform: rotate(-12deg) scale(1.13);
+}
+.card span,
+.card p {
+  font-size: 15px;
+  color: #536176;
+  font-weight: 600;
+  margin: 0;
+}
+.card:after {
+  content: "↗";
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  font-size: 21px;
+}
+.split {
+  gap: 32px;
+  align-items: center;
+}
+figure {
+  margin: 0;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 6px 6px var(--accent);
+}
+figure img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+figcaption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: var(--accent);
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 800;
+}
+/* При наведении заливка проходит по контуру поверх пунктирной линии. */
+.repair {
+  position: relative;
+  padding: 24px;
+  border: 2px dashed #b6bec7;
+  border-radius: 18px;
+}
+.repair:after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 15px #ffa31a55;
+  clip-path: inset(-20px 105% -20px -20px);
+  transition: clip-path 1s;
+  pointer-events: none;
+}
+.repair:is(:hover, .fixed):after {
+  clip-path: inset(-20px);
+}
+.repair .label {
+  margin-bottom: 12px;
+  color: #af5900;
+}
+ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: item;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
+  border-bottom: 1px solid #ffffff30;
+}
+li:before {
+  counter-increment: item;
+  content: "0" counter(item);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 23px;
+}
+#quiz,
+#faq .wrap {
+  max-width: 820px;
+}
+form {
+  font-weight: 600;
+}
+progress {
+  width: 100%;
+  height: 10px;
+  display: block;
+  margin: 10px 0 24px;
+  accent-color: #ed8e00;
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 24px;
+}
+legend {
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+label:has(input[type="radio"]) {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  flex-wrap: nowrap;
+}
+label:has(:checked) {
+  background: #fff6e6;
+  border-color: orange;
+}
+input,
+textarea {
+  accent-color: #b66100;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+input[name="client"],
+input[name="contact"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #aeb9c4;
+  border-radius: 8px;
+}
+textarea {
+  min-height: 120px;
+}
+#next {
+  margin-left: auto;
+}
+#status:empty {
+  display: none;
+}
+.filters button {
+  padding: 9px 15px;
+  border-radius: 28px;
+  font-size: 14px;
+}
+#photos button {
+  overflow: hidden;
+  border-radius: 14px;
+}
+#photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  transition: 0.4s;
+}
+#photos button:hover img {
+  transform: scale(1.06);
+}
+dialog {
+  background: transparent;
+  color: white;
+  border: 0;
+  text-align: center;
+}
+dialog::backdrop {
+  background: #07111bf5;
+}
+dialog img {
+  max-width: 88vw;
+  max-height: 75vh;
+}
+dialog button {
+  position: fixed;
+  right: 20px;
+  top: 8px;
+  color: white;
+  font-size: 36px;
+}
+.benefits b {
+  display: grid;
+  align-content: start;
+  gap: 15px;
+}
+details {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-weight: 800;
+  padding-top: 18px;
+  font-size: 18px;
+}
+summary:after {
+  content: "+";
+  font-size: 26px;
+  color: #bd6500;
+}
+details[open] summary {
+  margin-bottom: 15px;
+}
+details[open] summary:after {
+  content: "−";
+}
+footer .bar {
+  padding-block: 42px;
+}
+footer small {
+  font-size: 14px;
+}
+@media (min-width: 650px) {
+  .grid,
+  .benefits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  header .tg,
+  .phone i {
+    display: flex;
+  }
+  .actions a {
+    width: auto;
+  }
+  form {
+    padding: 36px;
+  }
+}
+@media (min-width: 850px) {
+  .hero {
+    background-position: right center;
+    background-size: auto 100%;
+  }
+  .hero:before {
+    background: linear-gradient(
+      90deg,
+      #101c2c 25%,
+      #101c2cf5 39%,
+      #101c2cb8 51%,
+      transparent 73%
+    );
+  }
+  .hero:after {
+    mask-image: linear-gradient(90deg, black, transparent 64%);
+  }
+  .hero .wrap {
+    padding-block: clamp(54px, 5vw, 82px);
+  }
+  h1 {
+    font-size: min(4.35vw, 60px);
+    margin-top: 22px;
+  }
+  .hero p {
+    font-size: 18px;
+    max-width: min(47vw, 520px);
+  }
+  .hero .actions {
+    gap: 16px;
+  }
+  .hero .btn {
+    font-size: min(1.42vw, 16px);
+    padding: 17px min(1.65vw, 26px);
+  }
+  .badge {
+    bottom: 42px;
+    padding: 16px 22px;
+    font-size: 19px;
+  }
+  .badge small {
+    font-size: 13px;
+  }
+  .space {
+    padding-block: 76px;
+  }
+  #services {
+    padding-top: 54px;
+  }
+  .grid,
+  .tabs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .tabs button,
+  .card {
+    padding: 24px;
+    font-size: 18px;
+  }
+  .tabs button {
+    padding-right: 3vw;
+  }
+  .split {
+    grid-template-columns: 44% 1fr;
+    gap: 6%;
+  }
+  figure img {
+    height: 460px;
+  }
+  .repair {
+    padding: 34px;
+  }
+  .benefits {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .brand {
+    font-size: 23px;
+    gap: 10px;
+  }
+  .brand i,
+  .brand svg {
+    width: 46px;
+    height: 46px;
+  }
+  .brand small {
+    font-size: 12px;
+  }
+  .bar {
+    padding-block: 20px;
+  }
+  header .btn {
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+}
+@media (min-width: 1080px) {
+  nav {
+    display: flex;
+    gap: clamp(16px, 2.1vw, 36px);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  #burger {
+    display: none;
+  }
+}
+@media (min-width: 850px) and (max-width: 1140px) {
+  .hero {
+    background-position: left 31vw center;
+  }
+}
+@media (min-width: 1470px) {
+  .hero {
+    background-size: 64% auto;
+    background-position: right 15%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:after {
+    transition: none !important;
+  }
+}
+/* На узком экране оставляем значок Telegram и доступную подпись. */
+@media (max-width: 649px) {
+  header .tg {
+    display: flex;
+    font-size: 0;
+    padding: 6px;
+    gap: 0;
+  }
+  header .bar {gap: 4px}
+  .brand small {font-size: 10px}
+}
+@media (max-width: 370px) {
+  .brand i, .brand svg {width: 28px; height: 28px}
+  .brand small {font-size: 8px}
+  .brand {font-size: 16px}
+}
+@media (min-width: 850px) and (max-width: 1060px) {
+  .tabs button {font-size: 16px; padding: 16px; gap: 12px}
+}
+
+/* Разделы прайса раскрываются независимо. Цена всегда на одной строке. */
+#cards.price-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.price-list details {
+  display: block;
+  padding: 16px;
+}
+.price-list details:after {display: none}
+.price-list summary {padding: 0; font-size: clamp(16px, 2vw, 20px)}
+.price-list summary:after {margin-left: auto}
+.price-list details[open] summary:after {content: '−'}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block: 13px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(14px, 1.6vw, 17px);
+}
+.price-row span {font-size: inherit; overflow-wrap: anywhere}
+.price-row b {white-space: nowrap}
+.price-row:hover span, .price-row:focus-visible span {color: #a64e00}
+@media(min-width: 700px) {
+  .price-list details {padding: 20px 28px}
+}
+
+/* Ракурсы одной работы собраны в одной карточке. */
+#photos button {
+  position: relative;
+  background: var(--navy);
+  color: white;
+  text-align: left;
+}
+#photos img {aspect-ratio: 1 / 1.1}
+#photos span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 68px 20px 20px;
+  background: linear-gradient(transparent, #07111bf2);
+  font-weight: 700;
+}
+#photos b {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #101c2cdb;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+dialog img {max-height: 65dvh; object-fit: contain}
+body:has(dialog[open]) {overflow: hidden}
+
+/* Навигация в галерее и выбранная услуга в заявке */
+#selection, .consult, .controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+#selection {
+  border-radius:10px;
+  background:#fff3dc;
+  padding:10px 16px;
+  margin-bottom:16px;
+}
+#selection button {font-size:26px; min-width:36px}
+.consult {
+  flex-wrap:wrap;
+  padding:26px;
+  border-radius:16px;
+  margin-top:24px;
+  background:var(--navy);
+  color:white;
+  font-size:clamp(20px,2.4vw,30px);
+}
+dialog {width:100%; max-width:100%; padding:0 12px}
+dialog img {width:100%; height:62dvh; max-width:100%; touch-action:pan-y pinch-zoom}
+dialog p {margin:10px auto 16px; max-width:650px}
+.controls {justify-content:center; gap:24px}
+.controls span {min-width:72px; font-variant-numeric:tabular-nums}
+.controls button, dialog .close {
+  position:static;
+  font-size:26px;
+  width:46px;
+  height:46px;
+  border:1px solid #ffffff75;
+  background:#101c2c;
+  border-radius:50%;
+}
+dialog .close {position:fixed; z-index:1; top:10px; right:12px}
+dialog button:hover {background:var(--accent); color:var(--navy)}
+#photos button:first-child img {object-position:55% center}
+@media(min-width:850px) {
+  #photos button:first-child {grid-column:span 2}
+  #photos button:first-child img {position:absolute; inset:0; height:100%; object-position:center 12%}
+  #photos button:first-child span {font-size:22px}
+}
